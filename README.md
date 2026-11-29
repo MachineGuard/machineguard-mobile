@@ -33,6 +33,14 @@ Pruebas y APK de depuración:
 
 El APK queda en `app/build/outputs/apk/debug/`.
 
+Prueba de interfaz del flujo de login a alertas (TS12), con un emulador o dispositivo conectado:
+
+```sh
+./gradlew connectedDebugAndroidTest -PapiBaseUrl=http://localhost:8089
+```
+
+La prueba (`app/src/androidTest/.../LoginToAlertsFlowTest.kt`) abre la app real y la apunta a un servidor simulado en el puerto 8089 del propio dispositivo, así que no necesita el Core API. Comprueba dos casos: con credenciales válidas se llega al dashboard y desde ahí a la alerta de la zona; con credenciales incorrectas la app sigue en el login y muestra el error.
+
 ## Arquitectura
 
 Se organiza por Bounded Context, igual que la Web Application.
